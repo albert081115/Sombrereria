@@ -1,12 +1,23 @@
 /* =========================================
    REGLAS GENERALES
    ========================================= */
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    background-color: #f4ecd8; /* Elegí este color beige para dar un tono rústico/artesanal */
-    color: #4a3623; /* Un café oscuro para que el texto contraste bien y se lea fácil */
-    font-family: Arial, sans-serif;
+    background-color: #f4ecd8;
+    color: #4a3623;
+    font-family: 'Segoe UI', Arial, sans-serif;
     margin: 0;
     padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
 }
 
 /* =========================================
@@ -14,56 +25,71 @@ body {
    ========================================= */
 header {
     background-color: #3b2a1a; 
-    padding: 15px 30px;
-    display: flex; 
-    justify-content: space-between; 
-    align-items: center; /* Centro mi logo y mi menú verticalmente */
+    padding: 12px 0;
 }
 
 .marca {
     display: flex;
     align-items: center; 
-    gap: 15px; /* Dejo un pequeño espacio entre mi logo y el nombre de la sombrerería */
+    gap: 14px;
 }
 
 .logo {
-    width: 80px; 
+    width: 68px; 
     height: auto; 
 }
 
 header h1 {
     color: #f4ecd8; 
     margin: 0;
-    font-size: 24px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.subtitulo-marca {
+    color: #c49a45;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
 nav ul {
     list-style: none; 
     display: flex; 
-    gap: 25px; /* Separación entre los enlaces de mi menú */
+    gap: 22px;
     margin: 0;
     padding: 0;
+    flex-wrap: wrap;
 }
 
 nav a {
     color: #f4ecd8;
     text-decoration: none; 
-    font-weight: bold; 
-    font-size: 16px;
-    transition: 0.3s; /* Le pongo esta transición para que el hover se vea suave */
+    font-weight: 600; 
+    font-size: 15px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: 0.25s;
 }
 
-nav a:hover {
-    color: #c49a45; /* tono dorado para cuando paso el mouse por el menú */
+nav a:hover,
+nav a.activo {
+    color: #3b2a1a;
+    background-color: #c49a45;
 }
 
 /* =========================================
-   SECCIÓN HERO (LA CAJA GIGANTE DE FOTOS)
+   HERO Y BANNERS INTERNOS
    ========================================= */
 .seccion-hero {
-    background-color: #3b2a1a; /* Mantengo el fondo café oscuro para hacer contraste con el beige de abajo */
-    min-height: 100vh; /* Me aseguro de que esta sección ocupe al menos toda mi pantalla */
-    padding-bottom: 60px;
+    background-color: #3b2a1a;
+    padding-bottom: 65px;
+}
+
+.banner-interno {
+    background: linear-gradient(135deg, #3b2a1a 0%, #5c3d22 100%);
+    padding: 55px 20px;
+    border-bottom: 4px solid #c49a45;
 }
 
 .texto-historia {
@@ -71,131 +97,262 @@ nav a:hover {
     padding: 0 20px;
 }
 
-/* Diseño de mi botón para invitar a ver el catálogo */
+.badge-dorado {
+    display: inline-block;
+    background-color: rgba(196, 154, 69, 0.2);
+    border: 1px solid #c49a45;
+    color: #f3ce7b;
+    padding: 5px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
 .btn-historia {
     display: inline-block;
-    padding: 12px 30px;
-    background-color: transparent;
-    color: #f4ecd8;
-    border: 2px solid #f4ecd8;
-    border-radius: 5px;
+    padding: 12px 28px;
+    background-color: #c49a45;
+    color: #3b2a1a;
+    border: 2px solid #c49a45;
+    border-radius: 6px;
     text-decoration: none;
     font-weight: bold;
-    font-size: 18px;
+    font-size: 16px;
     transition: 0.3s;
 }
 
 .btn-historia:hover {
-    background-color: #c49a45;
-    border-color: #c49a45;
+    background-color: transparent;
+    color: #f4ecd8;
+}
+
+.btn-historia-secundario {
+    display: inline-block;
+    padding: 12px 28px;
+    background-color: transparent;
+    color: #f4ecd8;
+    border: 2px solid #f4ecd8;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.btn-historia-secundario:hover {
+    background-color: #f4ecd8;
     color: #3b2a1a;
 }
 
 /* =========================================
-   CATÁLOGO DE SOMBREROS (USANDO CSS GRID)
+   FILTROS, TARJETAS Y CATÁLOGO
    ========================================= */
-.catalogo {
-    padding: 80px 20px;
-    text-align: center;
+.seccion-alterna {
+    background-color: #ebe0c5;
+}
+
+.caja-filtros {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.btn-filtro {
+    padding: 8px 18px;
+    border-radius: 20px;
+    background-color: #f4ecd8;
+    color: #3b2a1a;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.25s;
+}
+
+.btn-filtro:hover,
+.btn-filtro.activo {
+    background-color: #3b2a1a;
+    color: #f4ecd8;
 }
 
 .grid-sombreros {
     display: grid;
-    /* Uso Grid y minmax para que mis tarjetas se adapten a celulares automáticamente sin usar media queries */
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
-    gap: 30px; 
-    margin-top: 40px;
-    max-width: 1100px; 
-    margin-left: auto;
-    margin-right: auto; /* Con esto centro mi cuadrícula en la pantalla */
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); 
+    gap: 28px; 
 }
 
 .tarjeta {
     background-color: #ffffff; 
-    border-radius: 10px; 
-    padding: 25px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Una sombra sutil para que mis tarjetas resalten del fondo beige */
+    border-radius: 14px; 
+    padding: 22px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
     text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.tarjeta img {
-    max-width: 100%;
-    height: auto;
-    margin-bottom: 15px;
+.tarjeta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.14);
+}
+
+.img-tarjeta {
+    width: 100%;
+    height: 215px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 14px;
+}
+
+.badge-categoria {
+    display: inline-block;
+    background-color: #3b2a1a;
+    color: #f3ce7b;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.badge-stock {
+    display: inline-block;
+    background-color: #f4ecd8;
+    color: #4a3623;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 20px;
 }
 
 .precio {
-    font-size: 22px;
+    font-size: 21px;
     font-weight: bold;
     color: #3b2a1a;
 }
 
-/* =========================================
-    BOTONES 3D PARA LOS SOMBREROS
-   ========================================= */
-.btn-3d {
-    /* Guardo mis colores en variables para usarlos en las caras del botón 3D */
-    --color1: #4a3623; 
-    --color2: #302316; 
-    
-    display: inline-block;
-    margin-top: 20px;
-    text-decoration: none;
-    perspective: 1000px;
-    padding: 10px 20px;
-    background: linear-gradient(var(--color1), var(--color2));
-    border: none;
-    outline: none;
-    font-size: 16px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    color: #f4ecd8; 
-    text-shadow: 0 5px 5px #000;
-    cursor: pointer;
-    transform: rotateX(70deg) rotateZ(30deg);
-    transform-style: preserve-3d;
-    transition: transform 0.5s;
-    position: relative; 
+.numero-paso {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #3b2a1a;
+    color: #c49a45;
+    font-weight: bold;
+    font-size: 18px;
 }
 
-/* Construyo la base de mi botón 3D */
+/* =========================================
+   BOTONES 3D Y BOTONES ESTÁNDAR
+   ========================================= */
+.btn-3d {
+    --color1: #5c371f;
+    --color2: #302316;
+
+    display: inline-block;
+    margin-bottom: 12px;
+    text-decoration: none;
+    padding: 10px 22px;
+    background: linear-gradient(var(--color1), var(--color2));
+    border: none;
+    border-bottom: 5px solid #1e150d;
+    border-right: 4px solid #261b11;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #f4ecd8;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.15s ease, background 0.25s ease;
+    border-radius: 6px;
+}
+
+.btn-3d:hover {
+    transform: translateY(-2px);
+    color: #f3ce7b;
+}
+
+.btn-3d:active {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+}
+
 .btn-3d::before {
     content: "";
     width: 100%;
-    height: 15px;
+    height: 10px;
     background-color: var(--color2);
     position: absolute;
-    bottom: -15px; 
+    bottom: -10px; 
     right: 0;
     transform: rotateX(90deg);
     transform-origin: top;
 }
 
-/* Construyo el lateral de mi botón 3D */
 .btn-3d::after {
     content: "";
-    width: 15px;
+    width: 10px;
     height: 100%;
     background-color: var(--color1);
     position: absolute;
     top: 0;
-    right: -15px; 
+    right: -10px; 
     transform: rotateY(-90deg);
     transform-origin: left;
 }
 
-/* El efecto al pasar el mouse */
 .btn-3d:hover {
-    transform: rotateX(30deg) rotateZ(0);
+    transform: rotateX(26deg) rotateZ(0);
+    color: #f3ce7b;
+}
+
+.btn-enviar {
+    background-color: #3b2a1a;
+    color: #f4ecd8;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.btn-enviar:hover {
+    background-color: #c49a45;
+    color: #3b2a1a;
 }
 
 /* =========================================
-   PIE DE PÁGINA
+   MODAL Y PIE DE PÁGINA
    ========================================= */
+.modal-polmar {
+    background-color: #f4ecd8;
+    color: #3b2a1a;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.modal-polmar .modal-header {
+    background-color: #3b2a1a;
+    color: #f4ecd8;
+}
+
 footer {
     background-color: #3b2a1a; 
     color: #f4ecd8; 
-    text-align: center; 
-    padding: 20px; 
-    margin-top: 50px; 
+    padding: 25px 0; 
+    margin-top: auto;
+    border-top: 3px solid #c49a45;
+}
+
+.link-footer {
+    color: #f4ecd8;
+    text-decoration: none;
+}
+
+.link-footer:hover {
+    color: #c49a45;
 }
